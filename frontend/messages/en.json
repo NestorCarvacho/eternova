@@ -415,9 +415,7 @@
       "urn": {
         "title": "Elección de urna y ánfora",
         "message": "Visite nuestra tienda virtual para elegir las urnas y ánforas incluidas en su paquete o una mejor opción.",
-        "shop": "Ir a tienda virtual",
-        "confirmVisit": "Confirmé mi visita a la tienda",
-        "visited": "Visita registrada"
+        "shop": "Ir a tienda virtual"
       },
       "delivery": {
         "title": "Entrega de ánfora",

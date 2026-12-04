@@ -7,7 +7,6 @@ import {
   createAuthorizedPerson,
   deleteAuthorizedPerson,
   loginPortal,
-  markShopVisited,
   staffApproveDocuments,
   staffLockDelivery,
   staffSetCremation,
@@ -109,12 +108,6 @@ export async function saveDeliveryAction(formData: FormData): Promise<PortalActi
   } catch {
     return { ok: false, message: "delivery" };
   }
-}
-
-export async function visitShopAction(): Promise<void> {
-  const token = await getPortalToken();
-  if (!token) return;
-  await markShopVisited(token);
 }
 
 export async function staffApproveAction(caseId: string) {

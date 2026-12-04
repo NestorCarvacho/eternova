@@ -1,6 +1,6 @@
 "use client";
 
-import { uploadDocumentAction, visitShopAction, type PortalActionState } from "@/actions/portal";
+import { uploadDocumentAction, type PortalActionState } from "@/actions/portal";
 import { PortalDeliveryCard } from "@/components/portal/PortalDeliveryCard";
 import { PortalPersonsCard } from "@/components/portal/PortalPersonsCard";
 import {
@@ -220,8 +220,6 @@ export function PortalModules({
   const t = useTranslations("portal");
   const router = useRouter();
   const doc = (kind: string) => data.documents.find((d) => d.kind === kind);
-  const [visitPending, startVisit] = useTransition();
-
   const cremationDate =
     data.cremation.published && data.cremation.scheduled_at
       ? formatCremationLong(data.cremation.scheduled_at)
@@ -354,7 +352,7 @@ export function PortalModules({
             sizes="(max-width:768px) 100vw, 280px"
           />
         </div>
-        <div className="portal-card-actions flex flex-col gap-2">
+        <div className="portal-card-actions">
           <NavyLink
             href={data.urn.shop_url}
             target="_blank"
@@ -364,23 +362,6 @@ export function PortalModules({
           >
             {t("modules.urn.shop")}
           </NavyLink>
-          {!data.urn.shop_visited ? (
-            <NavyButton
-              type="button"
-              disabled={visitPending}
-              className="portal-btn--outline portal-btn--block"
-              onClick={() =>
-                startVisit(async () => {
-                  await visitShopAction();
-                  router.refresh();
-                })
-              }
-            >
-              {t("modules.urn.confirmVisit")}
-            </NavyButton>
-          ) : (
-            <StatusOk>{t("modules.urn.visited")}</StatusOk>
-          )}
         </div>
       </PortalCard>
 
