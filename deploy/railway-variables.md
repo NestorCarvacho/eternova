@@ -37,6 +37,27 @@ En [Google Search Console](https://search.google.com/search-console) → Sitemap
 
 Hasta que `SMTP_HOST` y `CONTACT_TO` estén definidos, el formulario **sí guarda** el mensaje en la base; el correo queda en `skipped`.
 
+## SiteGround (`info@eternova.cl`)
+
+Solo hace falta el servidor **de salida (SMTP)** para enviar avisos del formulario. IMAP (puerto 993) es para leer correo en un cliente; la API no lo usa.
+
+En **Railway** → servicio `eternova` → **Variables** (la contraseña va solo aquí, nunca en el repositorio):
+
+```env
+SMTP_HOST=gtxm1367.siteground.biz
+SMTP_PORT=465
+SMTP_USE_SSL=true
+SMTP_USE_TLS=false
+SMTP_USER=info@eternova.cl
+SMTP_PASSWORD=<contraseña de la cuenta de correo>
+SMTP_FROM=info@eternova.cl
+CONTACT_TO=info@eternova.cl
+```
+
+`SMTP_USE_SSL=true` o puerto `465` activan `SMTP_SSL` en `backend/app/mail.py`. Tras redesplegar, envía una prueba desde `/contacto` y revisa que el lead en base tenga `email_status=sent` (si falla, `failed` y el error queda en logs del servicio).
+
+Desarrollo local: copia `.env.example` a `.env` en la raíz, rellena los mismos valores y levanta Compose; el servicio `backend` carga ese archivo.
+
 ## Gmail (ejemplo)
 
 - Cuenta con verificación en dos pasos.
