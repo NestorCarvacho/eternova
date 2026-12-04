@@ -4,6 +4,8 @@ import { fetchStaffCases } from "@/lib/portal-api";
 import { getPortalToken } from "@/lib/portal-session";
 import { getLocale, getTranslations } from "next-intl/server";
 
+export const dynamic = "force-dynamic";
+
 export default async function PortalStaffPage() {
   const locale = await getLocale();
   const token = await getPortalToken();

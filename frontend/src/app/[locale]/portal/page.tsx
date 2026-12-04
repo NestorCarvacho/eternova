@@ -6,6 +6,8 @@ import type { PortalCase } from "@/lib/portal-types";
 import { getPortalToken } from "@/lib/portal-session";
 import { getLocale, getTranslations } from "next-intl/server";
 
+export const dynamic = "force-dynamic";
+
 const STAGE_LABEL_KEYS = [
   "contract_signature",
   "document_upload",

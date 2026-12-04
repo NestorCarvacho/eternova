@@ -10,6 +10,8 @@ function prefixed(pathname: string, locale: string) {
 
 function secureRedirect(request: NextRequest) {
   if (process.env.NODE_ENV !== "production") return null;
+  const host = request.nextUrl.hostname;
+  if (host === "localhost" || host === "127.0.0.1") return null;
   const forwarded = request.headers.get("x-forwarded-proto");
   if (forwarded !== "http") return null;
   const url = request.nextUrl.clone();
@@ -19,11 +21,15 @@ function secureRedirect(request: NextRequest) {
 
 const PORTAL_COOKIE = "eternova_portal_token";
 
+function portalPathname(pathname: string) {
+  return pathname.replace(/^\/es(?=\/|$)/, "") || "/";
+}
+
 function portalAuthRedirect(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const isPortal = pathname === "/portal" || pathname.startsWith("/portal/");
-  const isLogin =
-    pathname === "/portal/ingreso" || pathname.startsWith("/portal/ingreso/");
+  const path = portalPathname(pathname);
+  const isPortal = path === "/portal" || path.startsWith("/portal/");
+  const isLogin = path === "/portal/ingreso" || path.startsWith("/portal/ingreso/");
   if (!isPortal || isLogin) return null;
   if (!request.cookies.get(PORTAL_COOKIE)?.value) {
     const url = request.nextUrl.clone();
