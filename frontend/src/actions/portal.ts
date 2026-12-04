@@ -17,7 +17,11 @@ import {
 } from "@/lib/portal-api";
 import { clearPortalToken, getPortalToken, setPortalToken } from "@/lib/portal-session";
 
-export type PortalActionState = { ok: boolean; message?: string };
+export type PortalActionState = {
+  ok: boolean;
+  message?: string;
+  role?: "client" | "staff" | "admin";
+};
 
 export async function portalLogin(
   _prev: PortalActionState,
@@ -33,11 +37,10 @@ export async function portalLogin(
   }
 
   await setPortalToken(result.access_token);
-  if (result.role === "staff" || result.role === "admin") {
-    redirect({ href: "/portal/staff", locale });
-  }
-  redirect({ href: "/portal", locale });
-  return { ok: true };
+  revalidatePath("/portal", "layout");
+  const role =
+    result.role === "staff" || result.role === "admin" ? result.role : "client";
+  return { ok: true, role };
 }
 
 export async function portalLogout() {

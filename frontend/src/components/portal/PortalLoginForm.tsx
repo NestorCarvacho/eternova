@@ -1,14 +1,23 @@
 "use client";
 
 import { portalLogin, type PortalActionState } from "@/actions/portal";
+import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 
-const initial: PortalActionState = { ok: true };
+const initial: PortalActionState = { ok: false };
 
 export function PortalLoginForm() {
   const t = useTranslations("portal.login");
+  const router = useRouter();
   const [state, formAction, pending] = useActionState(portalLogin, initial);
+
+  useEffect(() => {
+    if (!state.ok || !state.role) return;
+    const href = state.role === "staff" || state.role === "admin" ? "/portal/staff" : "/portal";
+    router.replace(href);
+    router.refresh();
+  }, [state, router]);
 
   return (
     <form action={formAction} className="mx-auto flex w-full max-w-md flex-col gap-4">
