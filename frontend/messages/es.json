@@ -160,7 +160,7 @@
       },
       {
         "title": "Carga los documentos",
-        "text": "Te indicamos qué antecedentes pedir y por qué medio enviarlos. Todavía no hay una carga de archivos en el sitio."
+        "text": "Tras contratar, el cliente puede subir certificados y carnets en el portal de familia. El equipo revisa y autoriza cada documento."
       },
       {
         "title": "Realiza el pago seguro",
@@ -309,5 +309,139 @@
     "title": "No encontramos esta página",
     "lede": "El enlace no corresponde a una página de Eternova.",
     "cta": "Volver al inicio"
+  },
+  "portal": {
+    "brand": "Portal de familia",
+    "metaTitle": "Portal de familia",
+    "tagline": "El recuerdo permanece para siempre",
+    "welcomeTitle": "Bienvenidos a su Portal de Familia",
+    "welcomeSubtitle": "Aquí puede seguir el avance del proceso y acceder a toda la información importante de manera sencilla.",
+    "familyDefault": "Mi familia",
+    "eyebrow": "Seguimiento de su servicio",
+    "title": "Portal de familia",
+    "timelineHeading": "Etapas de su proceso",
+    "modulesNav": "Ir a un módulo",
+    "logout": "Cerrar sesión",
+    "logoutShort": "Salir",
+    "footer": {
+      "helpTitle": "¿Necesita ayuda?",
+      "helpText": "Estamos disponibles para asistirle.",
+      "phoneTitle": "Teléfono",
+      "phoneHours": "Lun–Dom, 8:00 a 20:00"
+    },
+    "login": {
+      "title": "Ingreso al portal",
+      "subtitle": "Use el correo y la clave que le entregó su ejecutivo Eternova.",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Ingresar al portal",
+      "submitting": "Ingresando…",
+      "demoHint": "Demo: cliente.demo@eternova.cl / demo-cliente · staff@eternova.cl / demo-staff",
+      "errors": {
+        "invalid_credentials": "Correo o contraseña incorrectos."
+      }
+    },
+    "timeline": {
+      "contract_signature": "Firma de contrato",
+      "document_upload": "Carga de documentos",
+      "document_authorization": "Autorizados",
+      "civil_registry": "Registro Civil",
+      "cremation_date": "Fecha de cremación",
+      "urn_selection": "Elección de urna y ánfora",
+      "anfora_delivery": "Entrega de ánfora",
+      "obituary": "Obituario"
+    },
+    "documents": {
+      "takePhoto": "Tomar foto o elegir archivo",
+      "chooseFile": "Elegir archivo (JPG o PDF)",
+      "upload": "Subir",
+      "uploadShort": "Cargar",
+      "replaceShort": "Reemplazar",
+      "uploading": "Subiendo…",
+      "uploaded": "Archivo cargado",
+      "success": "Se cargó correctamente.",
+      "error": "No se pudo cargar. Intente de nuevo con JPG o PDF (máx. 10 MB)."
+    },
+    "modules": {
+      "contract": {
+        "title": "Firma de contrato",
+        "download": "Descargar contrato firmado (PDF)",
+        "downloadShort": "Descargar contrato",
+        "signedOk": "Contrato firmado exitosamente",
+        "unavailable": "Su contrato aún no está disponible. Le avisaremos cuando pueda descargarlo."
+      },
+      "documents": {
+        "title": "Carga de documentos",
+        "deathCert": "Certificado de defunción",
+        "applicantId": "Carnet del solicitante",
+        "deceasedId": "Carnet del fallecido"
+      },
+      "persons": {
+        "title": "Personas autorizadas",
+        "titleLong": "Personas o familiares autorizados",
+        "hint": "Máximo 8 personas. Los tres primeros cupos siguen el orden del mockup (principal, suplente y apoyo).",
+        "slotPrincipal": "Hijo/a — Principal",
+        "slotSuplente": "Cónyuge — Suplente",
+        "slotApoyo": "Otro familiar — Apoyo",
+        "emptySlot": "Sin registrar",
+        "name": "Nombre completo",
+        "relationship": "Parentesco",
+        "phone": "Teléfono celular",
+        "add": "Agregar persona",
+        "addShort": "Agregar",
+        "addExtra": "Agregar otra persona autorizada",
+        "saveSlot": "Guardar persona",
+        "remove": "Quitar",
+        "error": "No se pudo guardar. Revise los datos."
+      },
+      "registry": {
+        "title": "Registro de defunción y permiso",
+        "titleLong": "Registro de defunción y permiso para sepultar o cremar",
+        "download": "Descargar permiso (PDF)",
+        "downloadShort": "Descargar permiso",
+        "ready": "Permiso disponible",
+        "unavailable": "El permiso aún no está disponible para descarga."
+      },
+      "cremation": {
+        "title": "Fecha de cremación",
+        "scheduled": "Su servicio será realizado el: {date}",
+        "dateBanner": "{date}",
+        "legalNote": "(Dentro de las 48 hrs. legales)",
+        "pending": "Aún no hay fecha publicada. Le informaremos aquí.",
+        "cert": "Descargar certificado de cremación",
+        "certShort": "Descargar certificado",
+        "certUnavailable": "El certificado estará disponible cuando finalice el servicio."
+      },
+      "urn": {
+        "title": "Elección de urna y ánfora",
+        "message": "Visite nuestra tienda virtual para elegir las urnas y ánforas incluidas en su paquete o una mejor opción.",
+        "shop": "Ir a tienda virtual"
+      },
+      "delivery": {
+        "title": "Entrega de ánfora",
+        "pickup": "Retiro en crematorio",
+        "home": "Entrega a domicilio",
+        "rowAddress": "Ingresar domicilio",
+        "rowEditAddress": "Editar domicilio",
+        "rowSchedule": "Elegir fecha y hora",
+        "btnEnter": "Ingresar",
+        "btnEdit": "Editar",
+        "btnSelect": "Seleccionar",
+        "address": "Dirección de entrega",
+        "save": "Guardar coordinación",
+        "saveShort": "Confirmar fecha y hora",
+        "locked": "La entrega ya fue coordinada con nuestro equipo. Si necesita un cambio, contáctenos por teléfono.",
+        "error": "No se pudo guardar. Complete fecha, hora y dirección si corresponde."
+      },
+      "obituary": {
+        "title": "Obituario",
+        "soon": "Comparta un mensaje de despedida con quienes lo acompañan.",
+        "view": "Ver obituario"
+      }
+    },
+    "staff": {
+      "title": "Panel CRM — Portal de familia",
+      "subtitle": "Suba documentos, autorice cargas del cliente y publique fechas."
+    }
   }
 }

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Analytics } from "@/components/Analytics";
 import { CookieNotice } from "@/components/CookieNotice";
@@ -53,10 +54,14 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const t = await getTranslations("nav");
   const messages = await getMessages();
+  const shell = (await headers()).get("x-eternova-shell");
+  const isPortalShell = shell === "portal";
 
   return (
     <html lang={locale}>
-      <body className="bg-cream font-sans text-ink antialiased">
+      <body
+        className={`font-sans text-ink antialiased ${isPortalShell ? "bg-[#e8ecf0]" : "bg-cream"}`}
+      >
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
@@ -64,10 +69,10 @@ export default async function LocaleLayout({
           {t("skip")}
         </a>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <Header />
+          {isPortalShell ? null : <Header />}
           <main id="contenido">{children}</main>
-          <Footer />
-          <WhatsAppFloat />
+          {isPortalShell ? null : <Footer />}
+          {isPortalShell ? null : <WhatsAppFloat />}
           <CookieNotice />
           <Analytics />
         </NextIntlClientProvider>

@@ -18,6 +18,16 @@ class Settings(BaseSettings):
     smtp_from: str = ""
     contact_to: str = ""
 
+    jwt_secret: str = "dev-change-me"
+    jwt_expire_hours: int = 168
+    portal_storage_dir: str = "./data/portal-files"
+    virtual_shop_url: str = "https://tienda.eternova.cl"
+    portal_seed_enabled: bool = True
+    portal_seed_client_email: str = "cliente.demo@eternova.cl"
+    portal_seed_client_password: str = "demo-cliente"
+    portal_seed_staff_email: str = "staff@eternova.cl"
+    portal_seed_staff_password: str = "demo-staff"
+
     @field_validator("database_url", mode="before")
     @classmethod
     def use_psycopg_driver(cls, value: object) -> object:
@@ -42,3 +52,5 @@ settings = Settings()
 
 if settings.database_url.startswith("sqlite:///./"):
     Path("data").mkdir(parents=True, exist_ok=True)
+
+Path(settings.portal_storage_dir).mkdir(parents=True, exist_ok=True)
