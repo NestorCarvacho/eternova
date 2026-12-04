@@ -393,14 +393,69 @@ summary::-webkit-details-marker {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 2.5rem;
   border-radius: 0.35rem;
   background: var(--color-ink);
-  padding: 0.45rem 0.85rem;
+  padding: 0.5rem 0.9rem;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--color-paper);
   text-decoration: none;
+}
+
+.portal-btn--outline {
+  background: #fff;
+  border: 2px solid var(--color-ink);
+  color: var(--color-ink);
+}
+
+.portal-btn--outline:not(:disabled):hover {
+  background: #f8fafc;
+}
+
+.portal-btn--ghost {
+  background: #f1f5f9;
+  color: var(--color-ink-soft);
+}
+
+.portal-btn--ghost:not(:disabled):hover {
+  background: #e2e8f0;
+}
+
+.portal-card-actions {
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.portal-row-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.portal-doc-placeholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5.5rem;
+  border-radius: 0.35rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+}
+
+.portal-doc-placeholder-check {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  height: 1.75rem;
+  width: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--color-moss);
+  color: #fff;
 }
 
 .portal-btn:disabled {

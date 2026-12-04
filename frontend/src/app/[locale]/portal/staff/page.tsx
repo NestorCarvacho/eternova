@@ -1,3 +1,4 @@
+import { PortalTopBar } from "@/components/portal/PortalTopBar";
 import { StaffPanel } from "@/components/portal/StaffPanel";
 import { redirect } from "@/i18n/navigation";
 import { fetchStaffCases } from "@/lib/portal-api";
@@ -24,10 +25,13 @@ export default async function PortalStaffPage() {
   const t = await getTranslations("portal.staff");
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 md:px-6">
+    <>
+      <PortalTopBar familyLabel="CRM Eternova" />
+      <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 md:px-6">
       <h1 className="font-display text-3xl font-semibold text-ink">{t("title")}</h1>
       <p className="font-sans text-lg text-muted">{t("subtitle")}</p>
       <StaffPanel cases={cases ?? []} />
     </main>
+    </>
   );
 }

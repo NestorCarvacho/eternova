@@ -1,5 +1,5 @@
 import { Logo } from "@/components/Logo";
-import { PortalLogoutButton } from "@/components/portal/PortalLogoutButton";
+import { PortalUserBar } from "@/components/portal/PortalUserBar";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 
@@ -14,13 +14,8 @@ export async function PortalTopBar({ familyLabel }: { familyLabel?: string }) {
           <span className="font-display text-xl font-semibold tracking-wide text-paper">ETERNOVA</span>
         </Link>
         <p className="hidden text-center font-sans text-sm text-paper/90 md:block">{t("tagline")}</p>
-        <div className="ml-auto flex items-center gap-3 md:justify-self-end">
-          {familyLabel ? (
-            <span className="hidden rounded-md border border-paper/20 bg-ink-soft px-3 py-1.5 font-sans text-sm text-paper sm:inline">
-              {familyLabel}
-            </span>
-          ) : null}
-          <PortalLogoutButton variant="topbar" />
+        <div className="ml-auto md:justify-self-end">
+          <PortalUserBar familyLabel={familyLabel} />
         </div>
       </div>
     </header>
