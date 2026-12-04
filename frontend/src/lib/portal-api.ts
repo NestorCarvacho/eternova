@@ -35,12 +35,6 @@ export async function fetchPortalCase(token: string): Promise<PortalCase | null>
   return (await response.json()) as PortalCase;
 }
 
-export async function markShopVisited(token: string): Promise<PortalCase> {
-  const response = await portalFetch("/api/portal/urn/visited", token, { method: "POST" });
-  if (!response.ok) throw new Error("urn_failed");
-  return (await response.json()) as PortalCase;
-}
-
 export async function uploadPortalDocument(
   token: string,
   kind: string,
