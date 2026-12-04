@@ -1,5 +1,8 @@
 import { FamilyTimeline } from "@/components/portal/FamilyTimeline";
+import { PortalFooter } from "@/components/portal/PortalFooter";
+import { PortalHero } from "@/components/portal/PortalHero";
 import { PortalModules } from "@/components/portal/PortalModules";
+import { PortalTopBar } from "@/components/portal/PortalTopBar";
 import { redirect } from "@/i18n/navigation";
 import { fetchPortalCase } from "@/lib/portal-api";
 import type { PortalCase } from "@/lib/portal-types";
@@ -24,17 +27,24 @@ export async function generateMetadata() {
   return { title: t("metaTitle") };
 }
 
+function familyLabelFromCase(portalCase: PortalCase, fallback: string): string {
+  const primary = portalCase.authorized_persons[0]?.name?.trim();
+  if (!primary) return fallback;
+  const parts = primary.split(/\s+/);
+  const surname = parts.length > 1 ? parts[parts.length - 1] : parts[0];
+  return `Familia ${surname}`;
+}
+
 export default async function PortalPage() {
   const locale = await getLocale();
   const token = await getPortalToken();
   if (!token) {
     redirect({ href: "/portal/ingreso", locale });
   }
-  const sessionToken = token as string;
 
   let caseData;
   try {
-    caseData = await fetchPortalCase(sessionToken);
+    caseData = await fetchPortalCase(token as string);
   } catch {
     redirect({ href: "/portal/ingreso", locale });
   }
@@ -49,46 +59,16 @@ export default async function PortalPage() {
   );
 
   return (
-    <main className="mx-auto max-w-6xl space-y-8 px-4 py-8 md:px-6 md:py-10">
-      <section className="rounded-3xl border border-line bg-gradient-to-br from-paper to-cream p-6 md:p-10">
-        <p className="font-sans text-sm font-semibold uppercase tracking-wide text-gold-deep">
-          {t("eyebrow")}
-        </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold text-ink md:text-4xl">{t("title")}</h1>
-        {portalCase.deceased_name ? (
-          <p className="mt-3 font-sans text-lg text-muted">{portalCase.deceased_name}</p>
-        ) : null}
-      </section>
-
-      <section aria-labelledby="portal-timeline-heading">
-        <h2 id="portal-timeline-heading" className="mb-4 font-display text-2xl text-ink">
-          {t("timelineHeading")}
-        </h2>
+    <>
+      <PortalTopBar familyLabel={familyLabelFromCase(portalCase, t("familyDefault"))} />
+      <PortalHero />
+      <section className="portal-timeline-band" aria-label={t("timelineHeading")}>
         <FamilyTimeline stages={portalCase.timeline} labels={stageLabels} />
       </section>
-
-      <nav aria-label={t("modulesNav")} className="flex flex-wrap gap-2">
-        {[
-          ["mod-contract", t("modules.contract.title")],
-          ["mod-documents", t("modules.documents.title")],
-          ["mod-persons", t("modules.persons.title")],
-          ["mod-registry", t("modules.registry.title")],
-          ["mod-cremation", t("modules.cremation.title")],
-          ["mod-urn", t("modules.urn.title")],
-          ["mod-delivery", t("modules.delivery.title")],
-          ["mod-obituary", t("modules.obituary.title")],
-        ].map(([id, label]) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            className="rounded-full border border-line bg-white px-4 py-2 font-sans text-sm font-semibold text-ink"
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
-
-      <PortalModules data={portalCase} />
-    </main>
+      <main>
+        <PortalModules data={portalCase} />
+      </main>
+      <PortalFooter />
+    </>
   );
 }

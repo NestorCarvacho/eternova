@@ -1,5 +1,6 @@
 import { formatDateShort } from "@/lib/portal-format";
 import type { TimelineStage } from "@/lib/portal-types";
+import { IconCheck } from "@/components/portal/portal-icons";
 
 type Labels = Record<string, string>;
 
@@ -11,31 +12,24 @@ export function FamilyTimeline({
   labels: Labels;
 }) {
   return (
-    <ol className="portal-timeline grid gap-4 md:grid-cols-4 lg:grid-cols-8">
+    <ol className="portal-timeline flex gap-0 overflow-x-auto pb-1">
       {stages.map((stage, index) => {
         const dateLabel = formatDateShort(stage.display_date);
+        const isLast = index === stages.length - 1;
+        const state = stage.is_current ? "current" : stage.completed ? "done" : "pending";
+
         return (
           <li
             key={stage.stage_key}
-            className={`portal-timeline-step rounded-2xl border p-3 text-center ${
-              stage.is_current
-                ? "border-gold bg-paper shadow-sm"
-                : stage.completed
-                  ? "border-moss/30 bg-white/80"
-                  : "border-line bg-white/60"
-            }`}
+            className={`portal-timeline-item min-w-[7.5rem] flex-1 ${state} ${isLast ? "" : "portal-timeline-item--trail"}`}
           >
-            <span className="mb-2 block font-sans text-xs font-semibold text-muted">
-              {index + 1}
-            </span>
-            <p className="font-sans text-sm font-semibold leading-snug text-ink">
-              {labels[stage.stage_key] ?? stage.stage_key}
-            </p>
-            {dateLabel ? (
-              <p className="mt-2 font-sans text-xs text-muted">{dateLabel}</p>
-            ) : (
-              <p className="mt-2 font-sans text-xs text-muted">—</p>
-            )}
+            <div className="portal-timeline-node">
+              <span className="portal-timeline-badge" aria-hidden>
+                {stage.completed ? <IconCheck className="h-4 w-4" /> : index + 1}
+              </span>
+              <p className="portal-timeline-label">{labels[stage.stage_key] ?? stage.stage_key}</p>
+              <p className="portal-timeline-date">{dateLabel ?? "—"}</p>
+            </div>
           </li>
         );
       })}

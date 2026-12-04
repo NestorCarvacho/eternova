@@ -311,20 +311,31 @@
     "cta": "Back to the home page"
   },
   "portal": {
-    "brand": "Family portal",
-    "metaTitle": "Family portal",
-    "eyebrow": "Service tracking",
-    "title": "Family portal",
-    "timelineHeading": "Process stages",
-    "modulesNav": "Jump to module",
-    "logout": "Log out",
+    "brand": "Portal de familia",
+    "metaTitle": "Portal de familia",
+    "tagline": "Memory remains forever",
+    "welcomeTitle": "Welcome to your Family Portal",
+    "welcomeSubtitle": "Follow your service progress and access important information in one place.",
+    "familyDefault": "Mi familia",
+    "eyebrow": "Seguimiento de su servicio",
+    "title": "Portal de familia",
+    "timelineHeading": "Etapas de su proceso",
+    "modulesNav": "Ir a un módulo",
+    "logout": "Cerrar sesión",
+    "logoutShort": "Salir",
+    "footer": {
+      "helpTitle": "¿Necesita ayuda?",
+      "helpText": "Estamos disponibles para asistirle en cada etapa del proceso.",
+      "phoneTitle": "Teléfono",
+      "phoneHours": "Lun–Dom, 8:00 a 20:00"
+    },
     "login": {
-      "title": "Sign in",
-      "subtitle": "Use the email and password from your Eternova advisor.",
-      "email": "Email",
-      "password": "Password",
-      "submit": "Enter portal",
-      "submitting": "Signing in…",
+      "title": "Ingreso al portal",
+      "subtitle": "Use el correo y la clave que le entregó su ejecutivo Eternova.",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Ingresar al portal",
+      "submitting": "Ingresando…",
       "demoHint": "Demo: cliente.demo@eternova.cl / demo-cliente · staff@eternova.cl / demo-staff",
       "errors": {
         "invalid_credentials": "Correo o contraseña incorrectos."
@@ -333,7 +344,7 @@
     "timeline": {
       "contract_signature": "Firma de contrato",
       "document_upload": "Carga de documentos",
-      "document_authorization": "Autorización de documentos",
+      "document_authorization": "Autorizados",
       "civil_registry": "Registro Civil",
       "cremation_date": "Fecha cremación",
       "urn_selection": "Elección urna y ánfora",
@@ -344,6 +355,7 @@
       "takePhoto": "Tomar foto o elegir archivo",
       "chooseFile": "Elegir archivo (JPG o PDF)",
       "upload": "Subir",
+      "uploadShort": "Cargar",
       "uploading": "Subiendo…",
       "uploaded": "Archivo cargado",
       "success": "Se cargó correctamente.",
@@ -353,6 +365,8 @@
       "contract": {
         "title": "Firma de contrato",
         "download": "Descargar contrato firmado (PDF)",
+        "downloadShort": "Descargar contrato",
+        "signedOk": "Contrato firmado exitosamente",
         "unavailable": "Su contrato aún no está disponible. Le avisaremos cuando pueda descargarlo."
       },
       "documents": {
@@ -363,23 +377,30 @@
       },
       "persons": {
         "title": "Personas autorizadas",
+        "titleLong": "Personas o familiares autorizados",
         "name": "Nombre completo",
         "relationship": "Parentesco",
         "phone": "Teléfono celular",
         "add": "Agregar persona",
+        "addShort": "Agregar",
         "remove": "Quitar",
         "error": "No se pudo guardar. Revise los datos."
       },
       "registry": {
         "title": "Registro de defunción y permiso",
+        "titleLong": "Registro de defunción y permiso para sepultar o cremar",
         "download": "Descargar permiso (PDF)",
+        "downloadShort": "Descargar permiso",
+        "ready": "Permiso disponible",
         "unavailable": "El permiso aún no está disponible para descarga."
       },
       "cremation": {
         "title": "Fecha de cremación",
         "scheduled": "Su servicio será realizado el: {date}",
+        "dateBanner": "{date}",
         "pending": "Aún no hay fecha publicada. Le informaremos aquí.",
         "cert": "Descargar certificado de cremación",
+        "certShort": "Descargar certificado",
         "certUnavailable": "El certificado estará disponible cuando finalice el servicio."
       },
       "urn": {
@@ -395,12 +416,14 @@
         "home": "Entrega a domicilio",
         "address": "Dirección de entrega",
         "save": "Guardar coordinación",
+        "saveShort": "Seleccionar fecha y hora",
         "locked": "La entrega ya fue coordinada con nuestro equipo. Si necesita un cambio, contáctenos por teléfono.",
         "error": "No se pudo guardar. Complete fecha, hora y dirección si corresponde."
       },
       "obituary": {
         "title": "Obituario",
-        "soon": "Próximamente podrá preparar el obituario desde este espacio."
+        "soon": "Comparta un mensaje de despedida con quienes lo acompañan.",
+        "view": "Ver obituario"
       }
     },
     "staff": {

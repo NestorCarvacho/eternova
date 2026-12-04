@@ -40,7 +40,7 @@ export function PortalLoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="motion-press rounded-full bg-ink px-6 py-4 font-sans text-lg font-semibold text-cream"
+        className="portal-btn w-full justify-center py-3 text-base"
       >
         {pending ? t("submitting") : t("submit")}
       </button>
