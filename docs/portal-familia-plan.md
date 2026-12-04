@@ -194,56 +194,57 @@ frontend/messages/*.json   # Cadenas portal (es prioritario)
 
 ### Fase 0 — Fundamentos (bloqueante)
 
-- [ ] Decisión CRM interno vs externo
-- [ ] Auth: usuarios `client` vinculados a `family_cases`
-- [ ] Migraciones Alembic iniciales
-- [ ] Storage de archivos (dev: disco local; prod: objeto)
-- [ ] Variables de entorno documentadas
+- [x] CRM interno en monorepo (v1)
+- [x] Auth: usuarios `client` / `staff` vinculados a `family_cases`
+- [x] Migraciones Alembic `0002_portal_familia`
+- [x] Storage de archivos en disco (`PORTAL_STORAGE_DIR`)
+- [x] Variables de entorno documentadas
 
 **Entregable:** login de prueba + caso seed + health del storage.
 
 ### Fase 1 — Timeline y shell del portal
 
-- [ ] Layout portal + banner
-- [ ] Stepper 8 etapas con fechas dd/mm/yyyy
-- [ ] API `GET case` con etapas mock/seed
+- [x] Layout portal + banner
+- [x] Stepper 8 etapas con fechas dd/mm/yyyy
+- [x] API `GET /api/portal/case` + seed demo
 
 **Entregable:** pantalla única navegable sin lógica de archivos.
 
 ### Fase 2 — Descargas staff-driven (M1, M4, M5 cert)
 
-- [ ] Modelo `documents` + upload staff
-- [ ] Descarga segura cliente + estados “no disponible”
+- [x] Modelo `case_documents` + upload staff
+- [x] Descarga vía `/api/portal/download/[kind]` + estados “no disponible”
 
 ### Fase 3 — Carga documentos cliente (M2)
 
-- [ ] UI foto/archivo × 3
-- [ ] Multipart API + validación + mensajes bajo cada slot
+- [x] UI foto/archivo × 3
+- [x] Multipart API + validación + mensajes bajo cada slot
 
 ### Fase 4 — Personas autorizadas (M3)
 
-- [ ] Formulario lista 1–8 con validación teléfono
+- [x] Formulario lista 1–8 con validación teléfono
 
 ### Fase 5 — Cremación y tienda (M5 fecha, M6)
 
-- [ ] Fecha formato largo en español
-- [ ] Link configurable a WordPress
+- [x] Fecha formato largo en español
+- [x] Link configurable (`VIRTUAL_SHOP_URL`)
 
 ### Fase 6 — Entrega ánfora (M7)
 
-- [ ] Retiro vs domicilio + fecha/hora
-- [ ] Bloqueo de edición post-coordinación (`delivery_locked_at`)
+- [x] Retiro vs domicilio + fecha/hora
+- [x] Bloqueo staff (`delivery_locked_at`)
 
 ### Fase 7 — Staff mínimo y autorización etapa 3
 
-- [ ] Panel o endpoints staff: aprobar documentos, avanzar timeline
-- [ ] Notificaciones email (extender `mail.py`)
+- [x] Panel `/portal/staff` + endpoints staff
+- [x] Notificaciones email (`send_portal_notification`)
 
 ### Fase 8 — Obituario (M8) y endurecimiento
 
-- [ ] Placeholder / spec cuando negocio defina modelo
-- [ ] Auditoría, pruebas E2E portal, revisión accesibilidad
-- [ ] Actualizar copy público en `messages/es.json` (proceso ya no dice “sin carga”)
+- [x] Placeholder “Próximamente”
+- [x] `audit_logs` en API
+- [x] Copy proceso actualizado en `messages/es.json`
+- [ ] E2E Playwright dedicado (pendiente)
 
 ---
 

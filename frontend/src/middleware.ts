@@ -17,9 +17,28 @@ function secureRedirect(request: NextRequest) {
   return NextResponse.redirect(url, 308);
 }
 
+const PORTAL_COOKIE = "eternova_portal_token";
+
+function portalAuthRedirect(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const isPortal = pathname === "/portal" || pathname.startsWith("/portal/");
+  const isLogin =
+    pathname === "/portal/ingreso" || pathname.startsWith("/portal/ingreso/");
+  if (!isPortal || isLogin) return null;
+  if (!request.cookies.get(PORTAL_COOKIE)?.value) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/portal/ingreso";
+    return NextResponse.redirect(url);
+  }
+  return null;
+}
+
 export default function middleware(request: NextRequest) {
   const forced = secureRedirect(request);
   if (forced) return forced;
+
+  const portalGuard = portalAuthRedirect(request);
+  if (portalGuard) return portalGuard;
 
   const marked = request.headers.get(LOCALE_HEADER);
   if (marked && isLocale(marked)) {

@@ -58,6 +58,17 @@ CONTACT_TO=info@eternova.cl
 
 Desarrollo local: copia `.env.example` a `.env` en la raíz, rellena los mismos valores y levanta Compose; el servicio `backend` carga ese archivo.
 
+## Portal de familia
+
+| Variable | Descripción |
+|----------|-------------|
+| `JWT_SECRET` | Firma de sesiones del portal (obligatorio en producción) |
+| `PORTAL_STORAGE_DIR` | Carpeta de PDF/fotos (en Railway use volumen o ruta persistente) |
+| `VIRTUAL_SHOP_URL` | URL de la tienda WordPress |
+| `PORTAL_SEED_ENABLED` | `false` en producción tras crear usuarios reales |
+
+Rutas: `/portal/ingreso` (clientes y staff), `/portal` (cliente), `/portal/staff` (CRM).
+
 ## Gmail (ejemplo)
 
 - Cuenta con verificación en dos pasos.

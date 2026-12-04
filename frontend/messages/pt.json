@@ -309,5 +309,103 @@
     "title": "Não encontramos esta página",
     "lede": "Este link não corresponde a uma página da Eternova.",
     "cta": "Voltar ao início"
+  },
+  "portal": {
+    "brand": "Portal de familia",
+    "metaTitle": "Portal de familia",
+    "eyebrow": "Seguimiento de su servicio",
+    "title": "Portal de familia",
+    "timelineHeading": "Etapas de su proceso",
+    "modulesNav": "Ir a un módulo",
+    "logout": "Cerrar sesión",
+    "login": {
+      "title": "Ingreso al portal",
+      "subtitle": "Use el correo y la clave que le entregó su ejecutivo Eternova.",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Ingresar al portal",
+      "submitting": "Ingresando…",
+      "demoHint": "Demo: cliente.demo@eternova.cl / demo-cliente · staff@eternova.cl / demo-staff",
+      "errors": {
+        "invalid_credentials": "Correo o contraseña incorrectos."
+      }
+    },
+    "timeline": {
+      "contract_signature": "Firma de contrato",
+      "document_upload": "Carga de documentos",
+      "document_authorization": "Autorización de documentos",
+      "civil_registry": "Registro Civil",
+      "cremation_date": "Fecha cremación",
+      "urn_selection": "Elección urna y ánfora",
+      "anfora_delivery": "Entrega de ánfora",
+      "obituary": "Obituario"
+    },
+    "documents": {
+      "takePhoto": "Tomar foto o elegir archivo",
+      "chooseFile": "Elegir archivo (JPG o PDF)",
+      "upload": "Subir",
+      "uploading": "Subiendo…",
+      "uploaded": "Archivo cargado",
+      "success": "Se cargó correctamente.",
+      "error": "No se pudo cargar. Intente de nuevo con JPG o PDF (máx. 10 MB)."
+    },
+    "modules": {
+      "contract": {
+        "title": "Firma de contrato",
+        "download": "Descargar contrato firmado (PDF)",
+        "unavailable": "Su contrato aún no está disponible. Le avisaremos cuando pueda descargarlo."
+      },
+      "documents": {
+        "title": "Carga de documentos",
+        "deathCert": "Certificado de defunción",
+        "applicantId": "Carnet del solicitante",
+        "deceasedId": "Carnet del fallecido"
+      },
+      "persons": {
+        "title": "Personas autorizadas",
+        "name": "Nombre completo",
+        "relationship": "Parentesco",
+        "phone": "Teléfono celular",
+        "add": "Agregar persona",
+        "remove": "Quitar",
+        "error": "No se pudo guardar. Revise los datos."
+      },
+      "registry": {
+        "title": "Registro de defunción y permiso",
+        "download": "Descargar permiso (PDF)",
+        "unavailable": "El permiso aún no está disponible para descarga."
+      },
+      "cremation": {
+        "title": "Fecha de cremación",
+        "scheduled": "Su servicio será realizado el: {date}",
+        "pending": "Aún no hay fecha publicada. Le informaremos aquí.",
+        "cert": "Descargar certificado de cremación",
+        "certUnavailable": "El certificado estará disponible cuando finalice el servicio."
+      },
+      "urn": {
+        "title": "Elección de urna y ánfora",
+        "message": "Visite nuestra tienda virtual para elegir las urnas y ánforas incluidas en su paquete o una mejor opción.",
+        "shop": "Ir a tienda virtual",
+        "confirmVisit": "Confirmé mi visita a la tienda",
+        "visited": "Visita registrada"
+      },
+      "delivery": {
+        "title": "Entrega de ánfora",
+        "pickup": "Retiro en crematorio",
+        "home": "Entrega a domicilio",
+        "address": "Dirección de entrega",
+        "save": "Guardar coordinación",
+        "locked": "La entrega ya fue coordinada con nuestro equipo. Si necesita un cambio, contáctenos por teléfono.",
+        "error": "No se pudo guardar. Complete fecha, hora y dirección si corresponde."
+      },
+      "obituary": {
+        "title": "Obituario",
+        "soon": "Próximamente podrá preparar el obituario desde este espacio."
+      }
+    },
+    "staff": {
+      "title": "Panel CRM — Portal de familia",
+      "subtitle": "Suba documentos, autorice cargas del cliente y publique fechas."
+    }
   }
 }
