@@ -52,6 +52,8 @@ export default async function PortalPage() {
     redirect({ href: "/portal/ingreso", locale });
   }
   const portalCase = caseData as PortalCase;
+  const currentStageKey =
+    portalCase.timeline.find((stage) => stage.is_current)?.stage_key ?? null;
 
   const t = await getTranslations("portal");
   const stageLabels = Object.fromEntries(
@@ -66,7 +68,7 @@ export default async function PortalPage() {
         <FamilyTimeline stages={portalCase.timeline} labels={stageLabels} />
       </section>
       <main>
-        <PortalModules data={portalCase} />
+        <PortalModules data={portalCase} currentStageKey={currentStageKey} />
       </main>
       <PortalFooter />
     </>

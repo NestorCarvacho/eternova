@@ -12,9 +12,11 @@ type Panel = null | "address" | "schedule" | "pickup";
 export function PortalDeliveryCard({
   title,
   delivery,
+  stageActive,
 }: {
   title: string;
   delivery: PortalCase["delivery"];
+  stageActive?: boolean;
 }) {
   const t = useTranslations("portal");
   const router = useRouter();
@@ -51,7 +53,10 @@ export function PortalDeliveryCard({
 
   if (delivery.locked) {
     return (
-      <article id="mod-delivery" className="portal-card scroll-mt-36">
+      <article
+        id="mod-delivery"
+        className={`portal-card portal-card--accent-gold scroll-mt-36 ${stageActive ? "portal-card--stage-active" : ""}`}
+      >
         <h2 className="portal-card-title">{title}</h2>
         <div className="portal-card-body">
           <p className="font-sans text-sm text-muted">{t("modules.delivery.locked")}</p>
@@ -67,7 +72,10 @@ export function PortalDeliveryCard({
   }
 
   return (
-    <article id="mod-delivery" className="portal-card scroll-mt-36">
+    <article
+      id="mod-delivery"
+      className={`portal-card portal-card--accent-gold scroll-mt-36 ${stageActive ? "portal-card--stage-active" : ""}`}
+    >
       <h2 className="portal-card-title">{title}</h2>
       <div className="portal-card-body">
         <DeliveryRow
@@ -81,6 +89,7 @@ export function PortalDeliveryCard({
         <DeliveryRow
           label={t("modules.delivery.rowEditAddress")}
           action={t("modules.delivery.btnEdit")}
+          variant="secondary"
           disabled={!address}
           onClick={() => {
             setMode("delivery");
@@ -143,16 +152,22 @@ function DeliveryRow({
   action,
   onClick,
   disabled,
+  variant = "primary",
 }: {
   label: string;
   action: string;
   onClick: () => void;
   disabled?: boolean;
+  variant?: "primary" | "secondary";
 }) {
+  const btnClass =
+    variant === "secondary"
+      ? "portal-btn portal-btn--secondary portal-btn--compact"
+      : "portal-btn portal-btn--compact";
   return (
     <div className="portal-row">
       <p className="font-sans text-sm font-medium text-ink">{label}</p>
-      <button type="button" className="portal-btn" disabled={disabled} onClick={onClick}>
+      <button type="button" className={btnClass} disabled={disabled} onClick={onClick}>
         {action}
       </button>
     </div>

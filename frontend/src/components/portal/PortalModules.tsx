@@ -19,17 +19,38 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
+type CardAccent = "sky" | "gold";
+
+const STAGE_TO_MODULE: Record<string, string> = {
+  contract_signature: "mod-contract",
+  document_upload: "mod-documents",
+  document_authorization: "mod-persons",
+  civil_registry: "mod-registry",
+  cremation_date: "mod-cremation",
+  urn_selection: "mod-urn",
+  anfora_delivery: "mod-delivery",
+  obituary: "mod-obituary",
+};
+
 function PortalCard({
   id,
   title,
+  accent = "gold",
+  stageActive,
   children,
 }: {
   id: string;
   title: string;
+  accent?: CardAccent;
+  stageActive?: boolean;
   children: React.ReactNode;
 }) {
+  const accentClass = accent === "sky" ? "portal-card--accent-sky" : "portal-card--accent-gold";
   return (
-    <article id={id} className="portal-card scroll-mt-36">
+    <article
+      id={id}
+      className={`portal-card scroll-mt-36 ${accentClass} ${stageActive ? "portal-card--stage-active" : ""}`}
+    >
       <h2 className="portal-card-title">{title}</h2>
       <div className="portal-card-body">{children}</div>
     </article>
@@ -47,16 +68,23 @@ function NavyLink({
   icon,
   target,
   rel,
+  className = "",
 }: {
   href: string;
   children: React.ReactNode;
   icon?: "download" | "cart" | "external";
   target?: string;
   rel?: string;
+  className?: string;
 }) {
   const Icon = icon === "cart" ? IconCart : icon === "external" ? IconExternal : IconDownload;
   return (
-    <a href={href} target={target} rel={rel} className="portal-btn inline-flex items-center gap-2">
+    <a
+      href={href}
+      target={target}
+      rel={rel}
+      className={`portal-btn inline-flex items-center gap-2 ${className}`}
+    >
       <Icon className="h-4 w-4 shrink-0" />
       {children}
     </a>
@@ -131,7 +159,10 @@ function UploadRow({
               if (form && event.currentTarget.files?.length) form.requestSubmit();
             }}
           />
-          <label htmlFor={`upload-${kind}`} className="portal-btn inline-flex cursor-pointer gap-1.5">
+          <label
+            htmlFor={`upload-${kind}`}
+            className="portal-btn portal-btn--compact inline-flex cursor-pointer"
+          >
             <IconUpload className="h-4 w-4" />
             {pending ? "…" : uploaded ? t("documents.replaceShort") : t("documents.uploadShort")}
           </label>
@@ -177,7 +208,15 @@ function MotionLabel({
   );
 }
 
-export function PortalModules({ data }: { data: PortalCase }) {
+export function PortalModules({
+  data,
+  currentStageKey,
+}: {
+  data: PortalCase;
+  currentStageKey?: string | null;
+}) {
+  const activeModuleId = currentStageKey ? STAGE_TO_MODULE[currentStageKey] : null;
+  const isActive = (id: string) => activeModuleId === id;
   const t = useTranslations("portal");
   const router = useRouter();
   const doc = (kind: string) => data.documents.find((d) => d.kind === kind);
@@ -193,12 +232,21 @@ export function PortalModules({ data }: { data: PortalCase }) {
 
   return (
     <div className="portal-module-grid">
-      <PortalCard id="mod-contract" title={t("modules.contract.title")}>
+      <PortalCard
+        id="mod-contract"
+        title={t("modules.contract.title")}
+        accent="sky"
+        stageActive={isActive("mod-contract")}
+      >
         <DocPlaceholder done={contractOk} />
         {contractOk ? <StatusOk>{t("modules.contract.signedOk")}</StatusOk> : null}
         <div className="portal-card-actions">
           {contractOk ? (
-            <NavyLink href="/api/portal/download/contract_signed" icon="download">
+            <NavyLink
+              href="/api/portal/download/contract_signed"
+              icon="download"
+              className="portal-btn--block"
+            >
               {t("modules.contract.downloadShort")}
             </NavyLink>
           ) : (
@@ -207,7 +255,11 @@ export function PortalModules({ data }: { data: PortalCase }) {
         </div>
       </PortalCard>
 
-      <PortalCard id="mod-documents" title={t("modules.documents.title")}>
+      <PortalCard
+        id="mod-documents"
+        title={t("modules.documents.title")}
+        stageActive={isActive("mod-documents")}
+      >
         <UploadRow
           kind="death_cert"
           label={t("modules.documents.deathCert")}
@@ -228,14 +280,26 @@ export function PortalModules({ data }: { data: PortalCase }) {
         />
       </PortalCard>
 
-      <PortalPersonsCard persons={data.authorized_persons} title={t("modules.persons.titleLong")} />
+      <PortalPersonsCard
+        persons={data.authorized_persons}
+        title={t("modules.persons.titleLong")}
+        stageActive={isActive("mod-persons")}
+      />
 
-      <PortalCard id="mod-registry" title={t("modules.registry.titleLong")}>
+      <PortalCard
+        id="mod-registry"
+        title={t("modules.registry.titleLong")}
+        stageActive={isActive("mod-registry")}
+      >
         <DocPlaceholder done={permitOk} />
         {permitOk ? <StatusOk>{t("modules.registry.ready")}</StatusOk> : null}
         <div className="portal-card-actions">
           {permitOk ? (
-            <NavyLink href="/api/portal/download/burial_permit" icon="download">
+            <NavyLink
+              href="/api/portal/download/burial_permit"
+              icon="download"
+              className="portal-btn--block"
+            >
               {t("modules.registry.downloadShort")}
             </NavyLink>
           ) : (
@@ -244,9 +308,13 @@ export function PortalModules({ data }: { data: PortalCase }) {
         </div>
       </PortalCard>
 
-      <PortalCard id="mod-cremation" title={t("modules.cremation.title")}>
+      <PortalCard
+        id="mod-cremation"
+        title={t("modules.cremation.title")}
+        stageActive={isActive("mod-cremation")}
+      >
         {cremationDate ? (
-          <div className="rounded-md bg-gold/15 px-3 py-2.5">
+          <div className="rounded-md border border-gold/35 bg-gradient-to-b from-[#f6edd8] to-[#efe2c4] px-3 py-2.5">
             <p className="flex items-start gap-2 font-sans text-sm font-semibold leading-snug text-ink">
               <IconCalendar className="mt-0.5 h-5 w-5 shrink-0 text-gold-deep" />
               <span>
@@ -262,7 +330,11 @@ export function PortalModules({ data }: { data: PortalCase }) {
         )}
         <div className="portal-card-actions">
           {data.cremation.cert_available ? (
-            <NavyLink href="/api/portal/download/cremation_cert" icon="download">
+            <NavyLink
+              href="/api/portal/download/cremation_cert"
+              icon="download"
+              className="portal-btn--block"
+            >
               {t("modules.cremation.certShort")}
             </NavyLink>
           ) : (
@@ -271,7 +343,7 @@ export function PortalModules({ data }: { data: PortalCase }) {
         </div>
       </PortalCard>
 
-      <PortalCard id="mod-urn" title={t("modules.urn.title")}>
+      <PortalCard id="mod-urn" title={t("modules.urn.title")} stageActive={isActive("mod-urn")}>
         <p className="font-sans text-sm leading-relaxed text-muted">{t("modules.urn.message")}</p>
         <div className="relative my-1 aspect-[16/10] overflow-hidden rounded-md bg-line">
           <Image
@@ -283,14 +355,20 @@ export function PortalModules({ data }: { data: PortalCase }) {
           />
         </div>
         <div className="portal-card-actions flex flex-col gap-2">
-          <NavyLink href={data.urn.shop_url} target="_blank" rel="noopener noreferrer" icon="cart">
+          <NavyLink
+            href={data.urn.shop_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            icon="cart"
+            className="portal-btn--block"
+          >
             {t("modules.urn.shop")}
           </NavyLink>
           {!data.urn.shop_visited ? (
             <NavyButton
               type="button"
               disabled={visitPending}
-              className="portal-btn--outline w-full justify-center"
+              className="portal-btn--outline portal-btn--block"
               onClick={() =>
                 startVisit(async () => {
                   await visitShopAction();
@@ -306,15 +384,23 @@ export function PortalModules({ data }: { data: PortalCase }) {
         </div>
       </PortalCard>
 
-      <PortalDeliveryCard title={t("modules.delivery.title")} delivery={data.delivery} />
+      <PortalDeliveryCard
+        title={t("modules.delivery.title")}
+        delivery={data.delivery}
+        stageActive={isActive("mod-delivery")}
+      />
 
-      <PortalCard id="mod-obituary" title={t("modules.obituary.title")}>
+      <PortalCard id="mod-obituary" title={t("modules.obituary.title")} stageActive={isActive("mod-obituary")}>
         <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-line">
           <Image src="/images/lily.jpg" alt="" fill className="object-cover" sizes="280px" />
         </div>
         <p className="font-sans text-sm leading-relaxed text-muted">{t("modules.obituary.soon")}</p>
         <div className="portal-card-actions">
-          <NavyButton type="button" disabled className="inline-flex items-center gap-2 opacity-50">
+          <NavyButton
+            type="button"
+            disabled
+            className="portal-btn--secondary portal-btn--block opacity-60"
+          >
             <IconExternal className="h-4 w-4" />
             {t("modules.obituary.view")}
           </NavyButton>

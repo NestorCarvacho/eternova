@@ -25,7 +25,13 @@ export function FamilyTimeline({
           >
             <div className="portal-timeline-node">
               <span className="portal-timeline-badge" aria-hidden>
-                {stage.completed ? <IconCheck className="h-4 w-4" /> : index + 1}
+                {stage.is_current ? (
+                  index + 1
+                ) : stage.completed ? (
+                  <IconCheck className="h-4 w-4" />
+                ) : (
+                  index + 1
+                )}
               </span>
               <p className="portal-timeline-label">{labels[stage.stage_key] ?? stage.stage_key}</p>
               <p className="portal-timeline-date">{dateLabel ?? "—"}</p>

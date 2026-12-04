@@ -77,6 +77,32 @@ export function IconLogout({ className }: { className?: string }) {
   );
 }
 
+export function IconHeadset({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+      <path d="M4 14v-2a8 8 0 0 1 16 0v2" strokeLinecap="round" />
+      <path d="M4 14a2 2 0 0 0 2 2h1v-5H5a1 1 0 0 0-1 1Zm16 0a2 2 0 0 1-2 2h-1v-5h2a1 1 0 0 1 1 1Z" />
+      <path d="M9 19a3 3 0 0 0 6 0" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconPhone({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 20 20" fill="currentColor" aria-hidden>
+      <path d="M4 3h2l1 4-2 1a9 9 0 0 0 5 5l1-2 4 1v2a2 2 0 0 1-2 2A12 12 0 0 1 2 5a2 2 0 0 1 2-2Z" />
+    </svg>
+  );
+}
+
+export function IconWhatsApp({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.8 12.2l.2.3-.5 2.4-2.4-.6-.3.2A8 8 0 0 1 12 4Zm-2.8 4.3c.2-.6.1-1.1-.3-1.2-.3-.1-.8-.1-1.1 0-.4.1-1 .7-1 1.4 0 .7.2 1.4.8 2.1.6.8 1.7 1.8 3.6 2.5 1.4.5 1.7.4 2.1.3.5-.1 1.1-.6 1.2-1 .1-.5.1-.8-.1-.9-.2-.2-.8-.3-1.1-.3s-.8.2-1 .3c-.2.1-.4.1-.7-.1-.8-.4-1.4-.7-1.9-1.3-.3-.3-.3-.5-.2-.8l.7-1.1Z" />
+    </svg>
+  );
+}
+
 export function IconChevronDown({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 20 20" fill="currentColor" aria-hidden>

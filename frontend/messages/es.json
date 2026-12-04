@@ -325,7 +325,7 @@
     "logoutShort": "Salir",
     "footer": {
       "helpTitle": "¿Necesita ayuda?",
-      "helpText": "Estamos disponibles para asistirle en cada etapa del proceso.",
+      "helpText": "Estamos disponibles para asistirle.",
       "phoneTitle": "Teléfono",
       "phoneHours": "Lun–Dom, 8:00 a 20:00"
     },
@@ -346,8 +346,8 @@
       "document_upload": "Carga de documentos",
       "document_authorization": "Autorizados",
       "civil_registry": "Registro Civil",
-      "cremation_date": "Fecha cremación",
-      "urn_selection": "Elección urna y ánfora",
+      "cremation_date": "Fecha de cremación",
+      "urn_selection": "Elección de urna y ánfora",
       "anfora_delivery": "Entrega de ánfora",
       "obituary": "Obituario"
     },

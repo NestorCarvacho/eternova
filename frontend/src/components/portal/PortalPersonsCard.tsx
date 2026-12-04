@@ -11,9 +11,11 @@ const SLOT_KEYS = ["slotPrincipal", "slotSuplente", "slotApoyo"] as const;
 export function PortalPersonsCard({
   persons,
   title,
+  stageActive,
 }: {
   persons: AuthorizedPerson[];
   title: string;
+  stageActive?: boolean;
 }) {
   const t = useTranslations("portal");
   const router = useRouter();
@@ -28,7 +30,10 @@ export function PortalPersonsCard({
   });
 
   return (
-    <article id="mod-persons" className="portal-card scroll-mt-36">
+    <article
+      id="mod-persons"
+      className={`portal-card portal-card--accent-gold scroll-mt-36 ${stageActive ? "portal-card--stage-active" : ""}`}
+    >
       <h2 className="portal-card-title">{title}</h2>
       <div className="portal-card-body">
         <p className="font-sans text-xs leading-relaxed text-muted">{t("modules.persons.hint")}</p>
@@ -46,7 +51,7 @@ export function PortalPersonsCard({
               {person ? (
                 <button
                   type="button"
-                  className="portal-btn portal-btn--ghost"
+                  className="portal-btn portal-btn--secondary portal-btn--compact"
                   disabled={persons.length <= 1}
                   onClick={() =>
                     start(async () => {
@@ -60,7 +65,7 @@ export function PortalPersonsCard({
               ) : (
                 <button
                   type="button"
-                  className="portal-btn"
+                  className="portal-btn portal-btn--compact"
                   onClick={() => setOpenSlot(openSlot === index ? null : index)}
                 >
                   {t("modules.persons.addShort")}
@@ -102,7 +107,7 @@ export function PortalPersonsCard({
                 <MotionPerson name={person.name} detail={`${person.relationship_label} · ${person.phone}`} />
                 <button
                   type="button"
-                  className="portal-btn portal-btn--ghost"
+                  className="portal-btn portal-btn--secondary portal-btn--compact"
                   onClick={() =>
                     start(async () => {
                       await removePersonAction(person.id);

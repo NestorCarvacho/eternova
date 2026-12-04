@@ -1,3 +1,4 @@
+import { PortalFooter } from "@/components/portal/PortalFooter";
 import { PortalTopBar } from "@/components/portal/PortalTopBar";
 import { StaffPanel } from "@/components/portal/StaffPanel";
 import { redirect } from "@/i18n/navigation";
@@ -32,6 +33,7 @@ export default async function PortalStaffPage() {
       <p className="font-sans text-lg text-muted">{t("subtitle")}</p>
       <StaffPanel cases={cases ?? []} />
     </main>
+      <PortalFooter />
     </>
   );
 }
