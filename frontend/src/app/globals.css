@@ -377,23 +377,12 @@ summary::-webkit-details-marker {
   flex-direction: column;
   border-radius: 0.55rem;
   border: 1px solid #dce2e9;
-  border-left: 5px solid var(--color-gold);
   background: #fff;
   box-shadow: 0 3px 14px rgb(7 24 43 / 0.07);
 }
 
-.portal-card--accent-sky {
-  border-left-color: #4f8fd9;
-}
-
-.portal-card--accent-gold {
-  border-left-color: #c6a15b;
-}
-
 .portal-card--stage-active {
-  box-shadow:
-    0 6px 22px rgb(7 24 43 / 0.1),
-    inset 0 0 0 1px rgb(198 161 91 / 0.35);
+  box-shadow: 0 6px 22px rgb(7 24 43 / 0.11);
 }
 
 .portal-card-title {

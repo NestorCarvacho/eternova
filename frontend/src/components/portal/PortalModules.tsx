@@ -19,8 +19,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
-type CardAccent = "sky" | "gold";
-
 const STAGE_TO_MODULE: Record<string, string> = {
   contract_signature: "mod-contract",
   document_upload: "mod-documents",
@@ -35,21 +33,18 @@ const STAGE_TO_MODULE: Record<string, string> = {
 function PortalCard({
   id,
   title,
-  accent = "gold",
   stageActive,
   children,
 }: {
   id: string;
   title: string;
-  accent?: CardAccent;
   stageActive?: boolean;
   children: React.ReactNode;
 }) {
-  const accentClass = accent === "sky" ? "portal-card--accent-sky" : "portal-card--accent-gold";
   return (
     <article
       id={id}
-      className={`portal-card scroll-mt-36 ${accentClass} ${stageActive ? "portal-card--stage-active" : ""}`}
+      className={`portal-card scroll-mt-36 ${stageActive ? "portal-card--stage-active" : ""}`}
     >
       <h2 className="portal-card-title">{title}</h2>
       <div className="portal-card-body">{children}</div>
@@ -233,7 +228,6 @@ export function PortalModules({
       <PortalCard
         id="mod-contract"
         title={t("modules.contract.title")}
-        accent="sky"
         stageActive={isActive("mod-contract")}
       >
         <DocPlaceholder done={contractOk} />

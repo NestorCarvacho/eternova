@@ -32,7 +32,7 @@ export function PortalPersonsCard({
   return (
     <article
       id="mod-persons"
-      className={`portal-card portal-card--accent-gold scroll-mt-36 ${stageActive ? "portal-card--stage-active" : ""}`}
+      className={`portal-card scroll-mt-36 ${stageActive ? "portal-card--stage-active" : ""}`}
     >
       <h2 className="portal-card-title">{title}</h2>
       <div className="portal-card-body">
